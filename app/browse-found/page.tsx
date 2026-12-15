@@ -13,6 +13,7 @@ import { LostTag, FoundTag, LocationTag } from '@/components/ui/ParticleTag'
 import { RelativeTime } from '@/components/ui/RelativeTime'
 import { mockItems, searchItems } from '@/lib/mock-data'
 import { Search, X, ArrowRightIcon, Tag } from 'lucide-react'
+import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
 
 export default function BrowseFoundPage() {
@@ -81,7 +82,7 @@ export default function BrowseFoundPage() {
       {/* Page Header - with search icon inline */}
       <section className="relative pt-6 pb-6 sm:pt-8 sm:pb-8">
         <div className="container-main">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <h1 className="font-display text-display-sm sm:text-display-md lg:text-display-lg font-bold text-foreground mb-3 sm:mb-4 tracking-tight mixed-font-text flex items-center gap-3 sm:gap-4">
               <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground shrink-0">
                 <Search className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -91,7 +92,7 @@ export default function BrowseFoundPage() {
             <p className="font-hook text-body sm:text-body-lg text-foreground-muted leading-relaxed text-balance ml-14 sm:ml-16">
               Search items found by the campus community.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,6 +101,7 @@ export default function BrowseFoundPage() {
         <div className="container-main">
           <div className="max-w-3xl mx-auto">
             {/* Search Bar + Filters as unified card */}
+            <Reveal delay={100}>
             <Card variant="elevated" padding="none" className="overflow-hidden">
               {/* Search Bar - generous padding, cleaner */}
               <div className="p-4 sm:p-5 sm:p-6 border-b border-border/50">
@@ -118,6 +120,7 @@ export default function BrowseFoundPage() {
               </div>
 
               </Card>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -126,7 +129,7 @@ export default function BrowseFoundPage() {
       <section className="section relative" aria-labelledby="results-heading">
         <div className="container-main">
           {/* Results header - tight group: count + query state */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-8 px-4 sm:px-6">
+          <Reveal direction="fade" className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-8 px-4 sm:px-6">
             <div>
               <h2 id="results-heading" className="font-display text-heading-lg sm:text-heading-xl font-semibold text-foreground tracking-tight">
                 {filteredItems.length} {filteredItems.length === 1 ? 'item' : 'items'} found
@@ -137,10 +140,10 @@ export default function BrowseFoundPage() {
                 </p>
               )}
             </div>
-          </div>
+          </Reveal>
 
           {filteredItems.length === 0 ? (
-            <div className="text-center py-12 sm:py-16 px-4 sm:px-6">
+            <Reveal direction="scale" className="text-center py-12 sm:py-16 px-4 sm:px-6">
               <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-primary/10 mx-auto mb-3 sm:mb-4">
                 <Search className="h-6 w-6 sm:h-7 sm:w-7 text-primary/50" />
               </div>
@@ -156,7 +159,7 @@ export default function BrowseFoundPage() {
                   Clear Search
                 </Button>
               )}
-            </div>
+            </Reveal>
           ) : (
             <BentoGrid columns={4} gap={6} className="px-4 sm:px-6">
               {filteredItems.map((item, index) => {
@@ -166,7 +169,7 @@ export default function BrowseFoundPage() {
                     key={item.id}
                     span={size.span}
                     rowSpan={size.rowSpan}
-                    delay={index * 100}
+                    delay={index * 80}
                   >
                     <Card variant="quiet" padding="md" className="h-full flex flex-col relative group">
                       {/* Status badge - corner tag in top-right */}
@@ -234,7 +237,7 @@ export default function BrowseFoundPage() {
 
       {/* CTA - consistent section rhythm */}
       <section className="section bg-primary text-primary-foreground relative">
-        <div className="container-main text-center">
+        <Reveal direction="fade" className="container-main text-center">
           <h2 className="font-display italic text-display-sm sm:text-display-md font-medium text-primary-foreground mb-3 tracking-tight">
             Lost <span>Something</span>?
           </h2>
@@ -250,7 +253,7 @@ export default function BrowseFoundPage() {
               Report Found Item
             </Button>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   )

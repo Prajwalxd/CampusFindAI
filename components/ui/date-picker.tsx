@@ -12,7 +12,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/Popover";
 
-interface DatePickerProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface DatePickerProps {
   label?: string;
   error?: string;
   value?: Date | undefined;
@@ -20,6 +20,8 @@ interface DatePickerProps extends React.InputHTMLAttributes<HTMLInputElement> {
   maxDate?: Date;
   disabled?: boolean;
   placeholder?: string;
+  id?: string;
+  className?: string;
 }
 
 export function DatePicker({
@@ -30,29 +32,30 @@ export function DatePicker({
   maxDate,
   disabled,
   placeholder = "Select date",
-  ...props
+  id,
+  className,
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
 
   return (
     <div className="w-full space-y-1.5">
       {label && (
-        <label className="label-text" htmlFor={props.id}>
+        <label className="label-text" htmlFor={id}>
           {label}
         </label>
       )}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
-            id={props.id}
+            id={id}
             variant="outline"
             className={cn(
               "w-full justify-start text-left font-normal",
               !value && "text-foreground-muted",
-              disabled && "opacity-50"
+              disabled && "opacity-50",
+              className
             )}
             disabled={disabled}
-            {...props}
           >
             {value ? format(value, "PPP") : placeholder}
             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" aria-hidden="true" />
@@ -63,23 +66,22 @@ export function DatePicker({
             mode="single"
             selected={value}
             onSelect={onChange}
-            maxDate={maxDate}
-            disabled={disabled}
+            disabled={disabled ? true : maxDate ? { after: maxDate } : undefined}
             numberOfMonths={1}
-            initialFocus
+            autoFocus
             classNames={{
               root: "rounded-md",
               month: "space-y-4",
               month_caption: "text-sm font-medium text-foreground",
-              nav_button_previous: "hover:bg-background-alt rounded-md",
-              nav_button_next: "hover:bg-background-alt rounded-md",
+              button_previous: "hover:bg-background-alt rounded-md",
+              button_next: "hover:bg-background-alt rounded-md",
               day: "w-9 h-9 p-0 text-sm rounded-md transition-colors",
               day_button: "w-full h-full",
-              day_selected: "bg-accent text-accent-foreground hover:bg-accent/90",
-              day_today: "bg-primary/10 text-primary font-medium",
-              day_outside: "text-foreground-muted/40",
-              day_disabled: "opacity-50 cursor-not-allowed",
-              day_range_end: "bg-accent text-accent-foreground",
+              selected: "bg-accent text-accent-foreground hover:bg-accent/90",
+              today: "bg-primary/10 text-primary font-medium",
+              outside: "text-foreground-muted/40",
+              disabled: "opacity-50 cursor-not-allowed",
+              range_end: "bg-accent text-accent-foreground",
             }}
           />
         </PopoverContent>

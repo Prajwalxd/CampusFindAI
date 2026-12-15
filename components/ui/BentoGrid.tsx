@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
+import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
 
 interface BentoGridItemProps {
@@ -12,40 +12,19 @@ interface BentoGridItemProps {
 }
 
 export function BentoGridItem({ children, className, span = 1, rowSpan = 1, delay = 0 }: BentoGridItemProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => setIsVisible(true), delay)
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.1, rootMargin: '50px' }
-    )
-
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [delay])
-
   return (
-    <div
-      ref={ref}
+    <Reveal
+      delay={delay}
+      rootMargin='60px'
       className={cn(
-        'relative overflow-hidden rounded-2xl transition-all duration-700 ease-out',
-        'opacity-0 translate-y-8',
-        isVisible && 'opacity-100 translate-y-0',
+        'relative overflow-hidden rounded-2xl',
         span === 2 && 'lg:col-span-2',
         rowSpan === 2 && 'lg:row-span-2',
         className
       )}
     >
       {children}
-    </div>
+    </Reveal>
   )
 }
 

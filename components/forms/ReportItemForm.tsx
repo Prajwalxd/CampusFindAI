@@ -230,7 +230,7 @@ export function ReportItemForm({ mode, prefill, onSubmit, onSuccess }: ReportIte
           <DatePicker
             label={config.dateLabel}
             value={watch('date') as Date | undefined}
-            onChange={(date) => setValue('date', date as Date | undefined)}
+            onChange={(date) => setValue('date', date ?? null)}
             maxDate={new Date()}
             error={errors.date?.message}
             placeholder="Select date"

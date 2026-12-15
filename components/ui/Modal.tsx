@@ -68,14 +68,14 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
     return (
       <Dialog.Root open={isOpen} onOpenChange={onClose}>
         <Dialog.Backdrop
-          className="fixed inset-0 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transition-opacity duration-200 overscroll-contain"
+          className="fixed inset-0 z-40 backdrop-blur-md data-[state=open]:animate-backdrop-in overscroll-contain"
           onClick={closeOnOverlayClick ? onClose : undefined}
           aria-hidden="true"
           style={{ overscrollBehavior: 'contain' }}
         />
         <Dialog.Popup
           ref={ref}
-          className={cn(contentVariants({ size }), className)}
+          className={cn(contentVariants({ size }), 'data-[state=open]:animate-modal-in', className)}
           style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))', overscrollBehavior: 'contain' }}
           {...props}
         >

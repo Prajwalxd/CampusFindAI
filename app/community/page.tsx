@@ -19,6 +19,7 @@ import { mockItems } from '@/lib/mock-data'
 import { formatRelativeTime } from '@/lib/utils'
 import { Search, Filter, X, Users, MessageSquare, Heart, Share2, Flag, Bookmark, ChevronRight, ChevronDown, MoreHorizontal, MapPin, Activity, Award, ArrowUpDown } from 'lucide-react'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/DropdownMenu'
+import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
 
 const communityPosts = [
@@ -162,7 +163,7 @@ export default function CommunityPage() {
       {/* Page Header */}
       <section className="relative pt-6 pb-6 sm:pt-8 sm:pb-8">
         <div className="container-main">
-          <div className="max-w-4xl">
+          <Reveal className="max-w-4xl">
             <h1 className="font-display text-display-sm sm:text-display-md lg:text-display-lg font-bold text-foreground mb-3 sm:mb-4 tracking-tight mixed-font-text flex items-center gap-3 sm:gap-4">
               <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground shrink-0">
                 <Users className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -172,7 +173,7 @@ export default function CommunityPage() {
             <p className="font-ui text-body sm:text-body-lg text-foreground-muted leading-relaxed text-balance ml-14 sm:ml-16 font-normal">
               Connect with campus <span className="font-ui font-semibold">community</span>, share <span className="font-ui font-semibold">updates</span>, and help each other
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -180,6 +181,7 @@ export default function CommunityPage() {
       <section className="relative pt-4">
         <div className="container-main">
           <div className="max-w-4xl mx-auto">
+            <Reveal delay={100}>
             <Card variant="elevated" padding="none" className="overflow-hidden">
               {/* Search Bar */}
               <div className="p-4 sm:p-5 sm:p-6 border-b border-border/50">
@@ -291,6 +293,7 @@ export default function CommunityPage() {
                 )}
               </div>
             </Card>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -300,7 +303,7 @@ export default function CommunityPage() {
         <div className="container-main">
           <div className="max-w-4xl mx-auto">
             {/* Results header - tagline + query state */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-8">
+            <Reveal direction="fade" className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 sm:mb-8">
               <div>
                 <p className="font-display text-heading-lg sm:text-heading-xl font-semibold text-foreground tracking-tight">
                   {searchQuery ? 'Search Results' : 'Community Updates'}
@@ -311,10 +314,11 @@ export default function CommunityPage() {
                   </p>
                 )}
               </div>
-            </div>
+            </Reveal>
 
             {filteredPosts.length === 0 ? (
-              <Card variant="default" className="text-center py-12 sm:py-16">
+              <Reveal direction="fade" className="text-center py-12 sm:py-16">
+              <Card variant="default" className="border-0 shadow-none">
                 <CardContent>
                   <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-primary/10 mx-auto mb-3 sm:mb-4">
                     <MessageSquare className="h-6 w-6 sm:h-7 sm:w-7 text-primary/50" />
@@ -335,10 +339,12 @@ export default function CommunityPage() {
                   )}
                 </CardContent>
               </Card>
+              </Reveal>
             ) : (
               <div className="space-y-3 sm:space-y-4">
                 {filteredPosts.map((post, index) => (
-                  <Card key={post.id} variant="default" className={cn('shadow-bento', post.isPinned && 'ring-2 ring-accent/20')}>
+                  <Reveal key={post.id} delay={index * 60}>
+                  <Card variant="default" className={cn('shadow-bento', post.isPinned && 'ring-2 ring-accent/20')}>
                     <CardContent className="p-3 sm:p-4">
                       {post.isPinned && (
                         <div className="flex items-center gap-1.5 mb-2 p-1.5 bg-accent/5 rounded-lg w-fit">
@@ -402,6 +408,7 @@ export default function CommunityPage() {
                       </div>
                     </CardContent>
                   </Card>
+                  </Reveal>
                 ))}
               </div>
             )}
@@ -411,7 +418,7 @@ export default function CommunityPage() {
 
       {/* CTA */}
       <section className="section bg-primary text-primary-foreground relative">
-        <div className="container-main text-center">
+        <Reveal direction="fade" className="container-main text-center">
           <h2 className="font-display italic text-display-sm sm:text-display-md font-medium text-primary-foreground mb-3 tracking-tight">
             Want to <span className="text-accent">Share</span> Something?
           </h2>
@@ -422,13 +429,13 @@ export default function CommunityPage() {
             <MessageSquare className="h-5 w-5" />
             Create Post
           </Button>
-        </div>
+        </Reveal>
       </section>
 
       {/* Create Post Modal */}
       {showCreatePost && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={() => setShowCreatePost(false)}>
-          <div className="layer-modal rounded-2xl shadow-bento-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 animate-backdrop-in" onClick={() => setShowCreatePost(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Create Community Post" className="layer-modal rounded-2xl shadow-bento-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-modal-in" onClick={(e) => e.stopPropagation()}>
             <div className="p-4 sm:p-6 border-b border-border/60 flex items-center justify-between">
               <h2 className="font-display text-heading-md sm:text-heading-lg font-bold text-foreground mixed-font-text">Create <span className="font-mixed-accent">Community</span> Post</h2>
               <Button variant="ghost" size="sm" onClick={() => setShowCreatePost(false)} className="touch-target">

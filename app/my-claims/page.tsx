@@ -11,6 +11,7 @@ import { Search, Filter, X, ChevronRight, MessageSquare, CheckCircle, AlertCircl
 import { cn } from '@/lib/utils'
 import { useState, useMemo } from 'react'
 import { LostTag, FoundTag, LocationTag } from '@/components/ui/ParticleTag'
+import { Reveal } from '@/components/ui/Reveal'
 
 const userClaims = mockItems.flatMap(item =>
   getClaimsForItem(item.id).map(claim => ({ ...claim, itemTitle: item.title, itemId: item.id, itemCategory: item.category, itemLocation: item.location, itemStatus: item.status }))
@@ -49,7 +50,7 @@ export default function MyClaimsPage() {
         <div className="container-main">
           <div className="max-w-4xl mx-auto">
             {/* Page Header - matches dashboard, browse-found, report-lost, community pattern */}
-            <div>
+            <Reveal>
               <h1 className="font-display text-display-sm sm:text-display-md lg:text-display-lg font-bold text-foreground mb-3 sm:mb-4 tracking-tight mixed-font-text flex items-center gap-3 sm:gap-4">
                 <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground shrink-0">
                   <CheckCircle className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -59,9 +60,10 @@ export default function MyClaimsPage() {
               <p className="font-ui text-body sm:text-body-lg text-foreground-muted leading-relaxed text-balance ml-14 sm:ml-16 font-normal">
                 Track and manage all your item <span className="text-accent font-semibold">claims</span>
               </p>
-            </div>
+            </Reveal>
 
             {/* Search & Filter */}
+            <Reveal delay={100}>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12">
               <div className="relative flex-1">
                 <Search className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground-muted" />
@@ -101,6 +103,7 @@ export default function MyClaimsPage() {
                 ))}
               </div>
             </div>
+            </Reveal>
 
             {/* Claims List */}
             {filteredClaims.length === 0 ? (
@@ -134,7 +137,7 @@ export default function MyClaimsPage() {
                       key={claim.id}
                       span={2}
                       rowSpan={size.rowSpan}
-                      delay={index * 100}
+                      delay={index * 80}
                     >
                       <Card variant="quiet" padding="md" className="h-full flex flex-col relative group">
                         {/* Status badge - corner tag in top-right */}

@@ -124,7 +124,7 @@ export default function RegisterPage() {
               Back to Home
             </Link>
 
-            <Card variant="elevated" className="w-full p-4 sm:p-6">
+            <Card variant="elevated" className="animate-fade-up w-full p-4 sm:p-6" style={{ animationDelay: '100ms' }}>
             <CardHeader className="text-center">
               <div className="mx-auto mb-3 sm:mb-4 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-accent">
                 <svg className="h-5 w-5 sm:h-6 sm:w-6 text-accent-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">

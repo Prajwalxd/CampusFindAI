@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4 bg-muted/30">
       <div className="text-center max-w-md">
-        <Card variant="elevated" className="p-12">
+        <Card variant="elevated" className="animate-fade-up p-12">
           <CardContent className="space-y-6">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-100">
               <AlertTriangle className="h-10 w-10 text-amber-600" />
@@ -19,7 +19,7 @@ export default function NotFound() {
               <h1 className="text-display-md font-bold text-foreground mb-2">404</h1>
               <h2 className="text-heading-lg font-semibold text-foreground mb-2">Page Not Found</h2>
               <p className="text-body text-muted-foreground">
-                Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.
+                Sorry, we couldn&rsquo;t find the page you&rsquo;re looking for. It might have been moved or doesn&rsquo;t exist.
               </p>
             </div>
 

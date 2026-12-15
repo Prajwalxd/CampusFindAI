@@ -3,6 +3,7 @@ import { Instrument_Serif, Space_Mono, DM_Sans, Inter, Outfit } from 'next/font/
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { AnimatedMain } from '@/components/layout/AnimatedMain'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '@/lib/auth-context'
 
@@ -44,6 +45,7 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://campusfind.ai'),
   title: {
     default: 'CampusFind AI - Find Lost Items on Campus',
     template: '%s | CampusFind AI',
@@ -106,6 +108,8 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Gates JS-only hidden states: SSR/no-JS renders everything visible */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body className="min-h-screen flex flex-col">
         <AuthProvider>
@@ -113,9 +117,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Header />
-          <main id="main-content" className="flex-1 pt-28 lg:pt-32" role="main">
-            {children}
-          </main>
+          <AnimatedMain>{children}</AnimatedMain>
           <Footer />
           <Toaster
             position="bottom-right"

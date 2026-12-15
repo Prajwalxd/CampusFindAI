@@ -23,7 +23,7 @@ import {
 
 const viewportVariants = cn(
   'absolute left-0 top-full flex justify-center',
-  'data-[state=open]:animate-duration-200 data-[state=open]:animate-ease-bento-soft'
+  'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-150'
 )
 
 // Root
@@ -135,7 +135,7 @@ export const NavigationMenuIndicator = forwardRef<HTMLDivElement, NavigationMenu
       <BaseNavigationMenuIndicator
         ref={ref}
         className={cn(
-          'flex h-1.5 items-center justify-center overflow-hidden bg-primary data-[state=visible]:animate-duration-200 data-[state=visible]:animate-ease-bento-soft',
+          'flex h-1.5 items-center justify-center overflow-hidden bg-primary data-[state=visible]:animate-in data-[state=visible]:fade-in-0 data-[state=visible]:duration-200',
           className
         )}
         {...props}

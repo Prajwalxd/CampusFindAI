@@ -4,10 +4,10 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input, Textarea } from '@/components/ui/Input'
-import { Badge } from '@/components/ui/Badge'
-import { Checkbox } from '@/components/ui/Checkbox'
-import { User, Mail, Bell, Shield, Moon, Sun, Monitor, Save, Loader2, CheckCircle } from 'lucide-react'
+import { ToggleButton } from '@/components/ui/ToggleButton'
+import { User, Bell, Shield, Save, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Reveal } from '@/components/ui/Reveal'
 import { toast } from 'sonner'
 
 const notificationTypes = [
@@ -30,7 +30,6 @@ export default function SettingsPage() {
     email: true,
     push: true,
   })
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('system')
 
   const handleSave = async () => {
     setIsSaving(true)
@@ -54,6 +53,7 @@ export default function SettingsPage() {
         <div className="container-main">
           <div className="max-w-4xl mx-auto">
             {/* Header */}
+              <Reveal>
               <h1 className="font-display text-display-md lg:text-display-lg font-bold text-foreground mb-4 tracking-tight mixed-font-text flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground shrink-0">
                   <Shield className="h-7 w-7" />
@@ -63,9 +63,11 @@ export default function SettingsPage() {
               <p className="font-ui text-body-lg text-foreground-muted leading-relaxed text-balance ml-16 font-normal">
                 Manage your <span className="text-accent font-semibold">account</span>, <span className="text-accent font-semibold">preferences</span>, and <span className="text-accent font-semibold">privacy</span>
               </p>
+              </Reveal>
             </div>
 
           {/* Tabs Navigation - matches dashboard (moved up right after description) */}
+            <Reveal delay={100} direction="fade" className="inline-flex">
             <div className="inline-flex items-center gap-2 mb-8 bg-background-elevated p-1.5 rounded-2xl border border-border/30 shadow-sm touch-target ms-auto" role="tablist" aria-label="Settings sections">
               {tabs.map((tab) => (
                 <button
@@ -89,10 +91,11 @@ export default function SettingsPage() {
                 </button>
               ))}
             </div>
+            </Reveal>
 
           {/* Profile Tab */}
           {activeTab === 'profile' && (
-              <Card variant="default" className="p-4 sm:p-6">
+              <Card variant="default" key="profile" className="animate-fade-in-smooth p-4 sm:p-6">
                 <CardHeader>
                   <CardTitle className="font-inter text-heading-lg sm:text-heading-xl font-semibold text-foreground">Profile <span className="font-semibold">Information</span></CardTitle>
                   <CardDescription className="font-hook text-body-sm sm:text-body text-foreground-muted leading-relaxed">Update your personal information and how others see you</CardDescription>
@@ -137,7 +140,7 @@ export default function SettingsPage() {
 
           {/* Notifications Tab */}
           {activeTab === 'notifications' && (
-              <Card variant="default" className="p-4 sm:p-6">
+              <Card variant="default" key="notifications" className="animate-fade-in-smooth p-4 sm:p-6">
                 <CardHeader>
                   <CardTitle className="font-inter text-heading-lg sm:text-heading-xl font-semibold text-foreground">Notification <span className="font-semibold">Preferences</span></CardTitle>
                   <CardDescription className="font-hook text-body-sm sm:text-body text-foreground-muted leading-relaxed">Choose what notifications you want to receive and how</CardDescription>
@@ -147,14 +150,18 @@ export default function SettingsPage() {
                     <h3 className="font-inter text-heading-sm font-semibold text-foreground mb-3">Notification <span className="font-semibold">Types</span></h3>
                     <div className="space-y-2">
                       {notificationTypes.map((notif) => (
-                        <div key={notif.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-4 layer-card rounded-xl gap-3">
-                          <Checkbox
-                            label={notif.label}
+                        <div key={notif.id} className="flex items-center justify-between gap-4 p-3 sm:p-4 layer-card rounded-xl">
+                          <div className="min-w-0">
+                            <label htmlFor={`notif-${notif.id}`} className="block font-ui text-body-sm font-medium text-foreground cursor-pointer">
+                              {notif.label}
+                            </label>
+                            <p className="font-hook text-body-sm text-foreground-muted leading-relaxed mt-0.5">{notif.description}</p>
+                          </div>
+                          <ToggleButton
+                            id={`notif-${notif.id}`}
                             checked={notifications[notif.id as keyof typeof notifications]}
-                            onChange={(checked) => setNotifications(prev => ({ ...prev, [notif.id]: checked }))}
-                            className="flex-1 min-w-0"
+                            onCheckedChange={(checked) => setNotifications(prev => ({ ...prev, [notif.id]: checked }))}
                           />
-                          <p className="font-hook text-body-sm text-foreground-muted leading-relaxed ml-7 sm:ml-0">{notif.description}</p>
                         </div>
                       ))}
                     </div>
@@ -167,14 +174,18 @@ export default function SettingsPage() {
                         { id: 'email', label: 'Email Notifications', description: 'Receive notifications via email' },
                         { id: 'push', label: 'Push Notifications', description: 'Receive browser push notifications' },
                       ].map((method) => (
-                        <div key={method.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-4 layer-card rounded-xl gap-3">
-                          <Checkbox
-                            label={method.label}
+                        <div key={method.id} className="flex items-center justify-between gap-4 p-3 sm:p-4 layer-card rounded-xl">
+                          <div className="min-w-0">
+                            <label htmlFor={`method-${method.id}`} className="block font-ui text-body-sm font-medium text-foreground cursor-pointer">
+                              {method.label}
+                            </label>
+                            <p className="font-hook text-body-sm text-foreground-muted leading-relaxed mt-0.5">{method.description}</p>
+                          </div>
+                          <ToggleButton
+                            id={`method-${method.id}`}
                             checked={notifications[method.id as keyof typeof notifications]}
-                            onChange={(checked) => setNotifications(prev => ({ ...prev, [method.id]: checked }))}
-                            className="flex-1 min-w-0"
+                            onCheckedChange={(checked) => setNotifications(prev => ({ ...prev, [method.id]: checked }))}
                           />
-                          <p className="font-hook text-body-sm text-foreground-muted leading-relaxed ml-7 sm:ml-0">{method.description}</p>
                         </div>
                       ))}
                     </div>
@@ -185,7 +196,7 @@ export default function SettingsPage() {
 
           {/* Security Tab */}
           {activeTab === 'security' && (
-              <Card variant="default" className="p-4 sm:p-6">
+              <Card variant="default" key="security" className="animate-fade-in-smooth p-4 sm:p-6">
                 <CardHeader>
                   <CardTitle className="font-inter text-heading-lg sm:text-heading-xl font-semibold text-foreground">Security &amp; <span className="font-semibold">Privacy</span></CardTitle>
                   <CardDescription className="font-hook text-body-sm sm:text-body text-foreground-muted leading-relaxed">Manage your account security and data privacy</CardDescription>

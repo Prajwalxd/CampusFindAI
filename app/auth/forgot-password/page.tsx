@@ -147,7 +147,7 @@ export default function ForgotPasswordPage() {
               Back to Home
             </Link>
 
-            <div className="w-full p-6 sm:p-8 layer-card rounded-2xl border border-border/30 mt-4 lg:mt-8">
+            <div className="animate-fade-up w-full p-6 sm:p-8 layer-card rounded-2xl border border-border/30 mt-4 lg:mt-8" style={{ animationDelay: '100ms' }}>
               <div className="text-center mb-8">
                 <h1 className="font-ui text-heading-lg font-bold text-foreground">
                   {stepTitles[step].title}
@@ -239,7 +239,7 @@ export default function ForgotPasswordPage() {
                         )}
                       </Button>
                       <div className="text-center font-ui text-body-sm text-foreground-muted">
-                        Didn't receive a code?{' '}
+                        Didn&rsquo;t receive a code?{' '}
                         <button onClick={resendCode} disabled={isLoading} className="font-medium text-accent hover:underline touch-target py-1">
                           Resend
                         </button>

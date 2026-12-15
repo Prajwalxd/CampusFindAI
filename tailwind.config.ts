@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import tailwindcssAnimate from 'tailwindcss-animate'
 
 const config: Config = {
   content: [
@@ -156,11 +157,16 @@ const config: Config = {
         'fast': '150ms',
         'normal': '200ms',
         'slow': '300ms',
+        'enter': '500ms',
+        'reveal': '700ms',
       },
       transitionTimingFunction: {
         'bento': 'cubic-bezier(0.4, 0, 0.2, 1)',
         'bento-soft': 'cubic-bezier(0.25, 0, 0.25, 1)',
         'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'out': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'reveal': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'move-in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
       },
       gridTemplateColumns: {
         'bento': 'repeat(4, minmax(0, 1fr))',
@@ -179,8 +185,14 @@ const config: Config = {
         'float': 'float 8s ease-in-out infinite',
         'fade-in': 'fadeIn 0.3s ease-out forwards',
         'slide-up': 'slideUp 0.4s ease-out forwards',
-        'slide-down': 'slideDown 0.3s ease-out forwards',
         'scale-in': 'scaleIn 0.2s ease-out forwards',
+        'fade-up': 'fadeUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'fade-in-smooth': 'fadeIn 0.7s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'scale-in-smooth': 'scaleIn 0.18s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'page-enter': 'pageEnter 0.4s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'modal-in': 'modalIn 0.25s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'backdrop-in': 'fadeIn 0.25s cubic-bezier(0.23, 1, 0.32, 1) both',
+        'header-in': 'headerIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both',
       },
       keyframes: {
         float: {
@@ -195,18 +207,30 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(12px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        slideDown: {
-          from: { opacity: '0', transform: 'translateY(-8px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
         scaleIn: {
           from: { opacity: '0', transform: 'scale(0.97)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        fadeUp: {
+          from: { opacity: '0', transform: 'translateY(24px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        pageEnter: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        headerIn: {
+          from: { opacity: '0', transform: 'translateY(-12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        modalIn: {
+          from: { opacity: '0', transform: 'scale(0.96)' },
           to: { opacity: '1', transform: 'scale(1)' },
         },
       },
     },
   },
-  plugins: [],
+  plugins: [tailwindcssAnimate],
 }
 
 export default config

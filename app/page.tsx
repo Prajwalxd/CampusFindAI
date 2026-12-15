@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/Badge'
-import { PixelLogo } from '@/components/ui/PixelLogo'
 import { BentoGrid, BentoGridItem } from '@/components/ui/BentoGrid'
 import { LostTag, FoundTag, LocationTag } from '@/components/ui/ParticleTag'
-import { Search, FileText, Sparkles, Zap, ShieldCheck, Globe, Target, Sparkle, Wand2, BrainCircuit, Link2, ArrowRightIcon, Tag } from 'lucide-react'
+import { Search, FileText, Sparkles, Zap, ShieldCheck, BrainCircuit, Link2, ArrowRightIcon } from 'lucide-react'
 import { mockItems } from '@/lib/mock-data'
 import { RelativeTime } from '@/components/ui/RelativeTime'
+import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
 
 const howItWorks = [
@@ -76,15 +76,15 @@ export default function HomePage() {
       <section className="section relative overflow-hidden" aria-labelledby="hero-heading">
         <div className="container-main">
           <div className="max-w-3xl mx-auto text-center relative z-10 px-4 sm:px-6">
-            <h1 id="hero-heading" className="font-display text-display-sm sm:text-display-md lg:text-display-xl font-bold text-foreground tracking-tight mixed-font-text heading-balanced italic">
+            <h1 id="hero-heading" className="animate-fade-up font-display text-display-sm sm:text-display-md lg:text-display-xl font-bold text-foreground tracking-tight mixed-font-text heading-balanced italic">
               Find <span className="font-mixed-accent">Lost Items</span>
               <br />
               <span className="relative text-primary underline decoration-primary underline-offset-4 decoration-2">Instantly</span>
             </h1>
-            <p className="mt-6 sm:mt-8 font-hook text-body sm:text-body-lg text-foreground-muted max-w-2xl mx-auto leading-relaxed prose-readable">
+            <p className="animate-fade-up mt-6 sm:mt-8 font-hook text-body sm:text-body-lg text-foreground-muted max-w-2xl mx-auto leading-relaxed prose-readable" style={{ animationDelay: '120ms' }}>
               CampusFind AI matches lost and found items across campus. Report, search, and recover in minutes, not days.
             </p>
-            <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <div className="animate-fade-up mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4" style={{ animationDelay: '240ms' }}>
               <Link href="/browse-found">
                 <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 font-inter font-medium text-foreground border-border/30 hover:bg-background-alt hover:border-border touch-target" aria-label="Browse found items">
                   <Search className="h-5 w-5" />
@@ -95,12 +95,6 @@ export default function HomePage() {
                 <Button size="lg" variant="accent" className="w-full sm:w-auto shadow-glow-coral font-inter font-medium touch-target gap-2" aria-label="Report a lost item">
                   Report Lost Item
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                </Button>
-              </Link>
-              <Link href="/report-found">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2 font-inter font-medium text-accent border-accent/30 hover:bg-accent-light hover:border-accent touch-target" aria-label="Report a found item">
-                  <Tag className="h-5 w-5" />
-                  Report Found Item
                 </Button>
               </Link>
             </div>
@@ -115,7 +109,7 @@ export default function HomePage() {
       <section className="section relative" aria-labelledby="how-heading">
         <div className="container-main">
 
-          <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-16 relative z-10 px-4 sm:px-6">
+          <Reveal className="max-w-2xl mx-auto text-center mb-10 sm:mb-16 relative z-10 px-4 sm:px-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 mb-4 font-inter text-body-sm font-medium">
               <Sparkles className="h-4 w-4" />
               Simple Three-Step Process
@@ -126,14 +120,14 @@ export default function HomePage() {
             <p className="font-inter text-heading-sm sm:text-heading-md text-foreground-muted leading-relaxed">
               Three simple steps to reunite with your lost items
             </p>
-          </div>
+          </Reveal>
 
           <div className="max-w-5xl mx-auto relative z-10 px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row lg:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8">
               {howItWorks.map((item, index) => (
-                <div key={item.title} className="relative w-full sm:w-[45%] lg:w-[30%] min-w-[280px] max-w-xs">
-                  {/* Card content with icon inside - no animations */}
-                  <Card variant="accent" padding="lg" className="w-full text-center flex flex-col relative">
+                <Reveal key={item.title} delay={index * 100} className="relative w-full sm:w-[45%] lg:w-[30%] min-w-[280px] max-w-xs">
+                  {/* Card content with icon inside */}
+                  <Card variant="accent" padding="lg" className="w-full text-center flex flex-col relative h-full">
                     {/* Icon inside the card at the top */}
                     <div className="mb-4 sm:mb-6 flex items-center justify-center relative z-10">
                       <div className={cn(
@@ -154,7 +148,7 @@ export default function HomePage() {
                       <div className="h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent rounded-full" />
                     </div>
                   </Card>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -168,7 +162,7 @@ export default function HomePage() {
       <section className="section relative" aria-labelledby="recent-heading">
         <div className="container-main">
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-12 px-4 sm:px-6">
+          <Reveal className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-12 px-4 sm:px-6" direction="fade">
             <div>
               <h2 id="recent-heading" className="font-display text-display-sm sm:text-display-md font-bold text-foreground mb-2 tracking-tight">
                 Recent Activity
@@ -178,14 +172,14 @@ export default function HomePage() {
               View All
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
           <BentoGrid columns={4} gap={6} className="px-4 sm:px-6">
             {recentItems.map((item, index) => (
               <BentoGridItem
                 key={item.id}
                 span={index === 0 ? 2 : 1}
                 rowSpan={index === 0 ? 2 : 1}
-                delay={index * 100}
+                delay={index * 80}
               >
                 <Card variant="quiet" padding="md" className="h-full flex flex-col relative group">
                   {/* Status badge - corner tag in top-right */}
@@ -244,6 +238,7 @@ export default function HomePage() {
 
         <div className="relative z-10">
           {/* Blue primary content bar - full width edge-to-edge */}
+          <Reveal direction="fade" className="w-full">
           <div className="w-full bg-primary/95 backdrop-blur-sm border-y border-primary-foreground/10 py-10 sm:py-12 lg:py-16 relative overflow-hidden">
             <div className="container-main text-center px-4 sm:px-6">
               <h2 id="cta-heading" className="font-display italic text-display-sm sm:text-display-md lg:text-display-lg font-medium text-primary-foreground mb-4 tracking-tight">
@@ -269,6 +264,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

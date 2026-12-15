@@ -87,7 +87,7 @@ export default function LoginPage() {
               Back to Home
             </Link>
 
-            <div className="w-full p-6 sm:p-8 layer-card rounded-2xl border border-border/30 mt-4 lg:mt-8">
+            <div className="animate-fade-up w-full p-6 sm:p-8 layer-card rounded-2xl border border-border/30 mt-4 lg:mt-8" style={{ animationDelay: '100ms' }}>
               <div className="mb-10">
                 <h1 className="font-ui text-heading-lg font-bold text-foreground">
                   Welcome back
@@ -177,7 +177,7 @@ export default function LoginPage() {
             </div>
 
             <p className="mt-6 text-center font-ui text-body-sm text-foreground-muted">
-              Don't have an account?{' '}
+              Don&rsquo;t have an account?{' '}
               <Link href="/auth/register" className="font-medium text-accent hover:underline touch-target py-1">
                 Create one
               </Link>

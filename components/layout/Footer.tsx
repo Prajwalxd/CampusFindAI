@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react'
 import { PixelLogo } from '@/components/ui/PixelLogo'
+import { Reveal } from '@/components/ui/Reveal'
 
 const footerLinks = {
   product: [
@@ -19,7 +20,7 @@ export function Footer() {
   return (
     <footer className="bg-background-alt">
       <div className="container-main pt-8 lg:pt-12 pb-16 lg:pb-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 lg:gap-12">
+        <Reveal className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4" aria-label="CampusFind AI Home">
@@ -86,13 +87,13 @@ export function Footer() {
               </div>
             </address>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 pt-8 border-t border-border/30">
+        <Reveal direction="fade" delay={150} className="mt-12 pt-8 border-t border-border/30">
           <p className="font-ui text-body-sm text-foreground-muted text-center md:text-left">
             © {new Date().getFullYear()} CampusFind AI. All rights reserved.
           </p>
-        </div>
+        </Reveal>
       </div>
     </footer>
   )

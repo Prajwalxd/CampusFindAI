@@ -11,6 +11,7 @@ import { mockItems, getClaimsForItem } from '@/lib/mock-data'
 import { formatRelativeTime } from '@/lib/utils'
 import { Plus, Search, Filter, LayoutDashboard, Package, Clock, CheckCircle, AlertCircle, Mail, Bell, Settings, LogOut, ChevronRight, MoreVertical, Edit, Trash2, Eye, Menu, X, MapPin } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Reveal } from '@/components/ui/Reveal'
 
 const userItems = mockItems.filter(item => item.reporterId === 'user1')
 const userClaims = mockItems.flatMap(item =>
@@ -191,6 +192,7 @@ export default function DashboardPage() {
         <div className="container-main">
           <div className="max-w-4xl mx-auto">
             {/* Page Header - matches browse-found, report-lost, community pattern */}
+              <Reveal>
               <h1 className="font-display text-display-md lg:text-display-lg font-bold text-foreground mb-4 tracking-tight mixed-font-text flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground shrink-0">
                   <LayoutDashboard className="h-7 w-7" />
@@ -200,8 +202,10 @@ export default function DashboardPage() {
               <p className="font-ui text-body-lg text-foreground-muted leading-relaxed text-balance ml-16 font-normal">
                 Overview of your <span className="text-accent font-semibold">reports</span>, <span className="text-accent font-semibold">claims</span>, and <span className="text-accent font-semibold">recent activity</span>
               </p>
+              </Reveal>
 
             {/* Section Tabs - Top navigation replacing sidebar */}
+            <Reveal delay={100} direction="fade" className="inline-flex">
             <div className="inline-flex items-center gap-2 mb-12 bg-background-elevated p-1.5 rounded-2xl border border-border/30 shadow-sm touch-target" role="tablist" aria-label="Dashboard sections">
               {tabs.map((tab) => (
                 <button
@@ -235,11 +239,12 @@ export default function DashboardPage() {
                 </button>
               ))}
             </div>
+            </Reveal>
 
             {/* Stats Bar - Responsive horizontal layout */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-10 pb-6 border-b border-border/30">
               {stats.map((stat, index) => (
-                <div key={stat.label} className="flex items-center gap-3 sm:gap-4 min-w-[120px] sm:min-w-[140px]" style={{ transitionDelay: `${60 * index}ms` }}>
+                <Reveal key={stat.label} delay={150 + index * 60} direction="fade" className="flex items-center gap-3 sm:gap-4 min-w-[120px] sm:min-w-[140px]">
                   <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-accent/10 shrink-0">
                     <stat.icon className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
                   </div>
@@ -248,13 +253,13 @@ export default function DashboardPage() {
                     <p className="font-ui text-caption sm:text-body-sm text-foreground font-normal" dangerouslySetInnerHTML={{ __html: stat.label.replace(/<span className="font-ui font-semibold">/g, '<span class="font-mixed-accent">').replace(/<\/span>/g, '</span>') }} />
                   </div>
                   {index < stats.length - 1 && <div className="hidden sm:block w-px h-6 sm:h-8 bg-border/30 mx-2" aria-hidden="true" />}
-                </div>
+                </Reveal>
               ))}
             </div>
 
             {/* Content Tabs */}
             {activeTab === 'reports' && (
-              <div>
+              <div key="reports" className="animate-fade-in-smooth">
                 <div className="border-b border-border/60">
                   <div className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
                     <div className="flex-1 min-w-0">
@@ -330,7 +335,7 @@ export default function DashboardPage() {
             )}
 
             {activeTab === 'claims' && (
-              <div>
+              <div key="claims" className="animate-fade-in-smooth">
                 <div className="p-4 sm:p-6 border-b border-border/60">
                   <div>
                     <h2 className="font-inter text-heading-lg sm:text-heading-xl font-semibold text-foreground">My <span className="font-semibold">Claims</span></h2>
@@ -383,7 +388,7 @@ export default function DashboardPage() {
             )}
 
             {activeTab === 'activity' && (
-              <div>
+              <div key="activity" className="animate-fade-in-smooth">
                 <div className="p-4 sm:p-6 border-b border-border/60">
                   <h2 className="font-inter text-heading-lg sm:text-heading-xl font-semibold text-foreground">Recent <span className="font-semibold">Activity</span></h2>
                 </div>

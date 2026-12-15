@@ -23,6 +23,7 @@ import { formatRelativeTime } from '@/lib/utils'
 import { Claim, Item } from '@/lib/types'
 import { Tag, MessageSquare, ChevronLeft, ChevronRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Reveal } from '@/components/ui/Reveal'
 import { toast } from 'sonner'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -158,7 +159,7 @@ export default function ItemDetailPage() {
       {/* Item Image Card - Aligned with text margins */}
       <section className="section py-2">
         <div className="container-main px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto ">
+          <Reveal className="max-w-3xl mx-auto ">
             <Card variant="elevated" padding="none" className="overflow-hidden ring-2 ring-border/40 shadow-xl">
               <div className="relative aspect-[16/10] max-h-[480px] overflow-hidden">
                 {/* Status badge - corner tag in top-right */}
@@ -166,9 +167,10 @@ export default function ItemDetailPage() {
                   <StatusBadge status={item.status} size="sm" className="touch-target" />
                 </div>
                 <img
+                  key={currentImageIndex}
                   src={placeholderImages[currentImageIndex]}
                   alt={`${item.title} - Image ${currentImageIndex + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                  className="h-full w-full object-cover animate-fade-in-smooth"
                 />
                 {placeholderImages.length > 1 && (
                   <>
@@ -214,7 +216,7 @@ export default function ItemDetailPage() {
                 </div>
               )}
             </Card>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -224,7 +226,7 @@ export default function ItemDetailPage() {
       {/* Details Card - All metadata, description, reporter, AI tags, claims */}
       <section className="section py-2">
         <div className="container-main px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto ">
+          <Reveal delay={120} className="max-w-3xl mx-auto ">
             <Card variant="default" padding="md">
               {/* Header row: Posted time + Status tags */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
@@ -327,7 +329,7 @@ export default function ItemDetailPage() {
                 </Card>
               </>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
 

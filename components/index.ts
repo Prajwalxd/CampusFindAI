@@ -11,3 +11,4 @@ export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 export { NavigationMenuRoot as NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink, NavigationMenuViewport, NavigationMenuIndicator, NavigationMenuTrigger, NavigationMenuContent } from './ui/NavigationMenu'
 export { MenuRoot as Menu, MenuTrigger, MenuPortal, MenuPositioner, MenuContent, MenuItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuShortcut, MenuGroup, MenuGroupLabel, MenuSeparator, MenuSub, MenuSubTrigger, MenuSubContent } from './ui/Menu'
 export { Switch } from './ui/Switch'
+export { ToggleButton } from './ui/ToggleButton'
