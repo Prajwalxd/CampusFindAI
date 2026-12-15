@@ -1,0 +1,13 @@
+# CampusFind AI Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://campusfind.ai/sitemap.xml
+
+# Disallow private areas
+Disallow: /auth/
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /my-claims/
+Disallow: /api/
