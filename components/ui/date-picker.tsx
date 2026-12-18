@@ -15,8 +15,8 @@ import {
 interface DatePickerProps {
   label?: string;
   error?: string;
-  value?: Date | undefined;
-  onChange?: (date: Date | undefined) => void;
+  value?: Date | null;
+  onChange?: (date: Date | null) => void;
   maxDate?: Date;
   disabled?: boolean;
   placeholder?: string;
@@ -37,6 +37,12 @@ export function DatePicker({
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
 
+  // Convert null to undefined for react-day-picker v9+
+  const selectedDate = value ?? undefined;
+  const handleSelect = (date: Date | undefined) => {
+    onChange?.(date ?? null);
+  };
+
   return (
     <div className="w-full space-y-1.5">
       {label && (
@@ -48,6 +54,10 @@ export function DatePicker({
         <PopoverTrigger asChild>
           <Button
             id={id}
+<<<<<<< HEAD
+=======
+            type="button"
+>>>>>>> 73567df7e83933c5c9f434b49b96876bc7501bc4
             variant="outline"
             className={cn(
               "w-full justify-start text-left font-normal",
@@ -64,11 +74,18 @@ export function DatePicker({
         <PopoverContent className="w-auto p-0" sideOffset={5}>
           <DayPicker
             mode="single"
+<<<<<<< HEAD
             selected={value}
             onSelect={onChange}
             disabled={disabled ? true : maxDate ? { after: maxDate } : undefined}
             numberOfMonths={1}
             autoFocus
+=======
+            selected={selectedDate}
+            onSelect={handleSelect}
+            disabled={disabled ? true : maxDate ? { after: maxDate } : undefined}
+            numberOfMonths={1}
+>>>>>>> 73567df7e83933c5c9f434b49b96876bc7501bc4
             classNames={{
               root: "rounded-md",
               month: "space-y-4",

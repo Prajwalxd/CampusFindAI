@@ -229,8 +229,8 @@ export function ReportItemForm({ mode, prefill, onSubmit, onSuccess }: ReportIte
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <DatePicker
             label={config.dateLabel}
-            value={watch('date') as Date | undefined}
-            onChange={(date) => setValue('date', date ?? null)}
+            value={watch('date') as Date | null}
+            onChange={(date) => setValue('date', date as Date | null)}
             maxDate={new Date()}
             error={errors.date?.message}
             placeholder="Select date"
